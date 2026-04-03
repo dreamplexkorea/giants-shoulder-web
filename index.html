@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>거인의 어깨 | AI 천하무적 - DREAMPLEX</title>
+<meta name="description" content="AI에게 떠먹여지는 구경꾼이 아닌, 거인의 사고 회로를 장착한 지능의 설계자로. 6차시 AI 교육 프로그램.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== SECTION 1: HOOK ========== -->
+  <section class="section section--hook" id="hook">
+    <div class="hook__bg">
+      <img src="../images/p13-hero-bg-combined.png" alt="" loading="eager">
+    </div>
+    <div class="hook__overlay"></div>
+    <canvas id="hookParticles"></canvas>
+    <div class="hook__content">
+      <p class="hook__kicker">DREAMPLEX &middot; AI PROGRAM</p>
+      <h1 class="hook__headline" id="hookHeadline"></h1>
+      <p class="hook__subtext" id="hookSubtext"></p>
+    </div>
+    <div class="hook__scroll-cue" id="scrollCue">
+      <span>스크롤하여 계속</span>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Divider: Hook (dark) → Chat Demo (white) -->
+  <div class="section-divider section-divider--dark-to-white">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,0 L0,40 Q360,80 720,40 Q1080,0 1440,40 L1440,0 Z" fill="var(--dark)"/>
+    </svg>
+  </div>
+
+  <!-- ========== SECTION 2: CHAT DEMO ========== -->
+  <section class="section section--chat" id="chatDemo">
+    <div class="container">
+      <h2 class="section__title reveal">
+        <span class="dim">남들이 AI로 요약 노트를 찍어낼 때</span>
+        우리는 거인의 <em>'사고 회로'</em>를 복제합니다
+      </h2>
+      <div class="chat-comparison" id="chatComparison">
+        <!-- Left: Old method -->
+        <div class="chat-panel chat-panel--old">
+          <div class="chat-panel__label">기존 AI 수업</div>
+          <div class="chat-panel__messages" id="chatOldMessages"></div>
+        </div>
+        <!-- Divider -->
+        <div class="chat-divider">
+          <span>VS</span>
+        </div>
+        <!-- Right: New method -->
+        <div class="chat-panel chat-panel--new">
+          <div class="chat-panel__badge">소크라테스의 렌즈 장착 완료</div>
+          <div class="chat-panel__messages" id="chatNewMessages"></div>
+        </div>
+      </div>
+      <p class="chat-bottom-msg reveal">
+        위인전을 읽는 게 아닙니다.<br>
+        거인의 <strong>'사고 회로'</strong>를 AI가 학생 앞에 앉혀주는 겁니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- Divider: Chat Demo (white) → Cases (dark) -->
+  <div class="section-divider section-divider--white-to-dark">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,0 L0,40 Q360,80 720,40 Q1080,0 1440,40 L1440,0 Z" fill="var(--white)"/>
+    </svg>
+  </div>
+
+  <!-- ========== SECTION 3: CASES ========== -->
+  <section class="section section--cases" id="cases">
+    <div class="container">
+      <h2 class="section__title--dark reveal">
+        학생에게 어떤 <span class="gold">거인</span>이 붙느냐에 따라,<br>
+        사고의 해상도가 완전히 달라집니다
+      </h2>
+
+      <!-- Lens concept diagram -->
+      <div class="cases__lens reveal">
+        <svg class="cases__lens-svg" viewBox="0 0 600 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <text x="80" y="100" fill="rgba(255,255,255,0.45)" font-size="14" font-weight="600" text-anchor="middle">단편적인</text>
+          <text x="80" y="120" fill="rgba(255,255,255,0.45)" font-size="14" font-weight="600" text-anchor="middle">학생의 시선</text>
+          <circle cx="40" cy="70" r="4" fill="rgba(255,255,255,0.2)"/>
+          <circle cx="70" cy="55" r="3" fill="rgba(255,255,255,0.15)"/>
+          <circle cx="105" cy="65" r="3.5" fill="rgba(255,255,255,0.18)"/>
+          <circle cx="55" cy="80" r="2.5" fill="rgba(255,255,255,0.12)"/>
+          <circle cx="95" cy="82" r="3" fill="rgba(255,255,255,0.16)"/>
+          <line x1="140" y1="90" x2="210" y2="90" stroke="rgba(255,255,255,0.25)" stroke-width="2" stroke-dasharray="6 4"/>
+          <polygon points="210,85 220,90 210,95" fill="rgba(255,255,255,0.25)"/>
+          <path d="M 240 40 Q 300 10 360 40" stroke="var(--gold)" stroke-width="2.5" fill="none"/>
+          <path d="M 240 140 Q 300 170 360 140" stroke="var(--gold)" stroke-width="2.5" fill="none"/>
+          <line x1="240" y1="40" x2="240" y2="140" stroke="var(--gold)" stroke-width="2" stroke-dasharray="4 3"/>
+          <line x1="360" y1="40" x2="360" y2="140" stroke="var(--gold)" stroke-width="2" stroke-dasharray="4 3"/>
+          <path d="M 240 40 Q 300 10 360 40 L 360 140 Q 300 170 240 140 Z" fill="rgba(240,207,85,0.06)"/>
+          <text x="300" y="86" fill="var(--gold)" font-size="13" font-weight="800" text-anchor="middle">거인의 렌즈</text>
+          <text x="300" y="104" fill="rgba(240,207,85,0.65)" font-size="11" font-weight="600" text-anchor="middle">(사고 프레임)</text>
+          <line x1="380" y1="90" x2="450" y2="90" stroke="rgba(240,207,85,0.4)" stroke-width="2" stroke-dasharray="6 4"/>
+          <polygon points="450,85 460,90 450,95" fill="rgba(240,207,85,0.4)"/>
+          <text x="520" y="100" fill="var(--white)" font-size="14" font-weight="700" text-anchor="middle">구조화된</text>
+          <text x="520" y="120" fill="var(--gold)" font-size="14" font-weight="800" text-anchor="middle">사고의 확장</text>
+          <circle cx="490" cy="65" r="4" fill="var(--gold)"/>
+          <circle cx="520" cy="55" r="5" fill="var(--gold)"/>
+          <circle cx="550" cy="68" r="4" fill="var(--gold)"/>
+          <circle cx="505" cy="78" r="3" fill="rgba(240,207,85,0.7)"/>
+          <circle cx="535" cy="80" r="3.5" fill="rgba(240,207,85,0.7)"/>
+          <line x1="490" y1="65" x2="520" y2="55" stroke="rgba(240,207,85,0.35)" stroke-width="1"/>
+          <line x1="520" y1="55" x2="550" y2="68" stroke="rgba(240,207,85,0.35)" stroke-width="1"/>
+          <line x1="490" y1="65" x2="505" y2="78" stroke="rgba(240,207,85,0.35)" stroke-width="1"/>
+          <line x1="520" y1="55" x2="535" y2="80" stroke="rgba(240,207,85,0.35)" stroke-width="1"/>
+          <line x1="550" y1="68" x2="535" y2="80" stroke="rgba(240,207,85,0.35)" stroke-width="1"/>
+        </svg>
+      </div>
+
+      <!-- 4 Case cards -->
+      <div class="cases__grid">
+        <div class="case-card reveal-stagger" data-delay="0">
+          <span class="case-card__badge">Case 01</span>
+          <div class="case-card__header">
+            <h3 class="case-card__giant">소크라테스</h3>
+            <p class="case-card__lens">산파술 렌즈</p>
+          </div>
+          <p class="case-card__quote">"그냥 제 기분이 그래요."</p>
+          <div class="case-card__transform">
+            <div class="case-card__before">
+              <span class="case-card__state-badge case-card__state-badge--before">BEFORE</span>
+              <p>논리 없이 감정으로만 주장</p>
+            </div>
+            <div class="case-card__arrow">&#10132;</div>
+            <div class="case-card__after">
+              <span class="case-card__state-badge case-card__state-badge--after">AFTER</span>
+              <p>"제 주장의 전제와 근거는 이렇습니다."</p>
+            </div>
+          </div>
+        </div>
+        <div class="case-card reveal-stagger" data-delay="200">
+          <span class="case-card__badge">Case 02</span>
+          <div class="case-card__header">
+            <h3 class="case-card__giant">워런 버핏</h3>
+            <p class="case-card__lens">판단 필터</p>
+          </div>
+          <p class="case-card__quote">"부모님이 하라는 대로 할래요."</p>
+          <div class="case-card__transform">
+            <div class="case-card__before">
+              <span class="case-card__state-badge case-card__state-badge--before">BEFORE</span>
+              <p>자기 기준 없이 외부 의존</p>
+            </div>
+            <div class="case-card__arrow">&#10132;</div>
+            <div class="case-card__after">
+              <span class="case-card__state-badge case-card__state-badge--after">AFTER</span>
+              <p>"제 강점과 일치하는 선택입니다."</p>
+            </div>
+          </div>
+        </div>
+        <div class="case-card reveal-stagger" data-delay="400">
+          <span class="case-card__badge">Case 03</span>
+          <div class="case-card__header">
+            <h3 class="case-card__giant">리처드 파인만</h3>
+            <p class="case-card__lens">언어적 구조화</p>
+          </div>
+          <p class="case-card__quote">"AI가 요약해준 거 다 외웠어요."</p>
+          <div class="case-card__transform">
+            <div class="case-card__before">
+              <span class="case-card__state-badge case-card__state-badge--before">BEFORE</span>
+              <p>용어만 복사, 본질 설명 불가</p>
+            </div>
+            <div class="case-card__arrow">&#10132;</div>
+            <div class="case-card__after">
+              <span class="case-card__state-badge case-card__state-badge--after">AFTER</span>
+              <p>"초등학생도 이해하게 설명할게요."</p>
+            </div>
+          </div>
+        </div>
+        <div class="case-card reveal-stagger" data-delay="600">
+          <span class="case-card__badge">Case 04</span>
+          <div class="case-card__header">
+            <h3 class="case-card__giant">스티브 잡스</h3>
+            <p class="case-card__lens">단순함의 렌즈</p>
+          </div>
+          <p class="case-card__quote">"자료는 많은데 뭘 말할지 모르겠어요."</p>
+          <div class="case-card__transform">
+            <div class="case-card__before">
+              <span class="case-card__state-badge case-card__state-badge--before">BEFORE</span>
+              <p>방향 없이 자료만 쌓인 상태</p>
+            </div>
+            <div class="case-card__arrow">&#10132;</div>
+            <div class="case-card__after">
+              <span class="case-card__state-badge case-card__state-badge--after">AFTER</span>
+              <p>"군더더기를 다 버리고 본질 하나에 집중했어요."</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Divider: Cases (dark) → Constellation (dark) -->
+  <div class="section-divider section-divider--gold-line">
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- ========== SECTION 4: CONSTELLATION MAP ========== -->
+  <section class="section section--constellation" id="constellation">
+    <div class="constellation__bg">
+      <img src="../images/p16-constellation-bg.png" alt="" loading="lazy">
+    </div>
+    <div class="constellation__overlay"></div>
+    <div class="container constellation__container">
+      <div class="constellation__header reveal">
+        <p class="constellation__kicker">GIANT'S CONSTELLATION</p>
+        <h2>어떤 학생이든, 그 학생만의 <span class="gold">별자리</span>가 있습니다</h2>
+        <p class="constellation__instruction">별을 클릭하면 해당 거인의 사고 렌즈를 체험할 수 있습니다</p>
+      </div>
+
+      <div class="starmap" id="starmap">
+        <svg class="starmap__lines" id="starmapLines" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet"></svg>
+        <div class="starmap__node starmap__node--center" style="top:45%;left:50%;">
+          <div class="node__body">
+            <div class="node__core"></div>
+            <div class="node__ring"></div>
+          </div>
+          <div class="node__label">우리 학생의 우주</div>
+        </div>
+      </div>
+
+      <div class="starmap-list" id="starmapList"></div>
+
+      <div class="constellation__footer reveal">
+        <p>50개 이상의 거인, 무한한 사고의 연결.<br><strong>프로그램 도입 시, 학교 맞춤형 거인 라이브러리를 제공합니다.</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== COUNTER BAND ========== -->
+  <div class="counter-band" id="counterBand">
+    <div class="container counter-band__inner">
+      <div class="counter-band__item">
+        <div class="counter-band__number">
+          <span class="counter-band__value" data-target="50">0</span><span class="counter-band__suffix">+</span>
+        </div>
+        <div class="counter-band__label">거인 라이브러리</div>
+      </div>
+      <div class="counter-band__divider"></div>
+      <div class="counter-band__item">
+        <div class="counter-band__number">
+          <span class="counter-band__value" data-target="6">0</span>
+        </div>
+        <div class="counter-band__label">차시 완성 커리큘럼</div>
+      </div>
+      <div class="counter-band__divider"></div>
+      <div class="counter-band__item">
+        <div class="counter-band__number">
+          <span class="counter-band__value" data-target="4">0</span>
+        </div>
+        <div class="counter-band__label">종 핵심 산출물</div>
+      </div>
+      <div class="counter-band__divider"></div>
+      <div class="counter-band__item counter-band__item--zero">
+        <div class="counter-band__number">
+          <span class="counter-band__value" data-target="0">0</span>
+          <svg class="counter-band__check" width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="10" r="9" stroke="var(--gold)" stroke-width="1.5" fill="rgba(240,207,85,0.1)"/>
+            <path d="M6 10.5l2.5 2.5 5.5-5.5" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="counter-band__label">교사 추가 준비 부담</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SECTION 5: CURRICULUM ========== -->
+  <section class="section section--curriculum" id="curriculum">
+    <div class="curriculum__bg">
+      <img src="../images/p17-bg-combined.png" alt="" loading="lazy">
+    </div>
+    <div class="curriculum__overlay"></div>
+    <div class="container">
+      <div class="curriculum__kicker reveal">THE 6-STEP TRANSFORMATION</div>
+      <h2 class="curriculum__title reveal">사고 엔진이 켜지는 <span class="gold">6차시</span></h2>
+      <p class="curriculum__lead reveal">질문을 깨우고, 거인의 사고 구조를 해부하고, 멘토를 설계하여 자신의 언어로 내면화합니다.</p>
+
+      <div class="transformation-ribbon reveal">
+        <div class="ribbon-item">수동적 질문자 (User)</div>
+        <div class="ribbon-arrow">&#10132;</div>
+        <div class="ribbon-item ribbon-item--active">지능의 아키텍트 (Creator)</div>
+      </div>
+
+      <!-- Growth chart -->
+      <div class="growth-chart-wrap reveal" id="growthChart">
+        <svg class="growth-chart" viewBox="0 0 760 420" fill="none">
+          <defs>
+            <linearGradient id="lineGrad" x1="60" y1="340" x2="700" y2="80" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.32)"/>
+              <stop offset="55%" stop-color="#F0D238"/>
+              <stop offset="100%" stop-color="#FFF6C5"/>
+            </linearGradient>
+            <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="rgba(240,210,56,0.28)"/>
+              <stop offset="100%" stop-color="rgba(240,210,56,0)"/>
+            </linearGradient>
+          </defs>
+          <line x1="40" y1="340" x2="730" y2="340" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
+          <path class="growth-chart__area" d="M 60 324 C 125 315, 125 303, 190 294 C 255 285, 255 258, 320 249 C 385 240, 385 203, 450 194 C 515 185, 515 138, 580 129 C 645 120, 645 70, 710 62 V 340 H 60 V 324 Z" fill="url(#areaGrad)"/>
+          <path class="growth-chart__line" d="M 60 324 C 125 315, 125 303, 190 294 C 255 285, 255 258, 320 249 C 385 240, 385 203, 450 194 C 515 185, 515 138, 580 129 C 645 120, 645 70, 710 62" stroke="url(#lineGrad)" stroke-width="8" stroke-linecap="round"/>
+          <!-- Dots -->
+          <circle cx="60" cy="324" r="10" fill="#ffffff"/>
+          <circle cx="190" cy="294" r="10" fill="#ffffff"/>
+          <circle cx="320" cy="249" r="12" fill="#F0D238"/>
+          <circle cx="450" cy="194" r="12" fill="#F0D238"/>
+          <circle cx="580" cy="129" r="14" fill="#F0D238"/>
+          <circle cx="710" cy="62" r="16" fill="#FFF6C5"/>
+          <circle cx="710" cy="62" r="30" fill="rgba(240,210,56,0.16)"/>
+          <!-- Hit-area circles for tooltips -->
+          <circle class="growth-dot-hit" data-session="0" cx="60" cy="324" r="20" fill="transparent" style="cursor:pointer;"/>
+          <circle class="growth-dot-hit" data-session="1" cx="190" cy="294" r="20" fill="transparent" style="cursor:pointer;"/>
+          <circle class="growth-dot-hit" data-session="2" cx="320" cy="249" r="20" fill="transparent" style="cursor:pointer;"/>
+          <circle class="growth-dot-hit" data-session="3" cx="450" cy="194" r="20" fill="transparent" style="cursor:pointer;"/>
+          <circle class="growth-dot-hit" data-session="4" cx="580" cy="129" r="20" fill="transparent" style="cursor:pointer;"/>
+          <circle class="growth-dot-hit" data-session="5" cx="710" cy="62" r="20" fill="transparent" style="cursor:pointer;"/>
+          <!-- Labels -->
+          <text x="60" y="376" fill="rgba(255,255,255,0.85)" font-size="26" font-weight="700" text-anchor="middle">1차시</text>
+          <text x="60" y="410" fill="rgba(255,255,255,0.65)" font-size="18" text-anchor="middle">질문 깨우기</text>
+          <text x="190" y="376" fill="rgba(255,255,255,0.85)" font-size="26" font-weight="700" text-anchor="middle">2차시</text>
+          <text x="190" y="410" fill="rgba(255,255,255,0.65)" font-size="18" text-anchor="middle">거인 해부</text>
+          <text x="320" y="376" fill="rgba(255,255,255,0.85)" font-size="26" font-weight="700" text-anchor="middle">3차시</text>
+          <text x="320" y="410" fill="rgba(255,255,255,0.65)" font-size="18" text-anchor="middle">멘토 설계</text>
+          <text x="450" y="376" fill="rgba(255,255,255,0.85)" font-size="26" font-weight="700" text-anchor="middle">4차시</text>
+          <text x="450" y="410" fill="rgba(255,255,255,0.65)" font-size="18" text-anchor="middle">대화 검증</text>
+          <text x="580" y="376" fill="rgba(255,255,255,0.85)" font-size="26" font-weight="700" text-anchor="middle">5차시</text>
+          <text x="580" y="410" fill="rgba(255,255,255,0.65)" font-size="18" text-anchor="middle">나의 언어화</text>
+          <text x="710" y="376" fill="#FFF6C5" font-size="30" font-weight="800" text-anchor="middle">6차시</text>
+          <text x="710" y="410" fill="rgba(255,255,255,0.85)" font-size="20" text-anchor="middle">사고 내면화</text>
+        </svg>
+        <!-- Growth Chart Tooltips -->
+        <div class="growth-tooltip" data-session="0" aria-hidden="true">
+          <div class="growth-tooltip__content">
+            <strong>1차시 &mdash; 질문 깨우기</strong>
+            <p>현재 질문 습관을 진단하고 질문의 질적 차이를 인식합니다</p>
+          </div>
+          <div class="growth-tooltip__arrow"></div>
+        </div>
+        <div class="growth-tooltip" data-session="1" aria-hidden="true">
+          <div class="growth-tooltip__content">
+            <strong>2차시 &mdash; 거인 해부</strong>
+            <p>선택한 거인의 사고 구조와 질문 패턴을 분석합니다</p>
+          </div>
+          <div class="growth-tooltip__arrow"></div>
+        </div>
+        <div class="growth-tooltip" data-session="2" aria-hidden="true">
+          <div class="growth-tooltip__content">
+            <strong>3차시 &mdash; 멘토 설계</strong>
+            <p>거인의 사고 회로를 AI 멘토로 직접 설계합니다</p>
+          </div>
+          <div class="growth-tooltip__arrow"></div>
+        </div>
+        <div class="growth-tooltip" data-session="3" aria-hidden="true">
+          <div class="growth-tooltip__content">
+            <strong>4차시 &mdash; 대화 검증</strong>
+            <p>설계한 AI 멘토와 대화하며 사고 프레임을 검증합니다</p>
+          </div>
+          <div class="growth-tooltip__arrow"></div>
+        </div>
+        <div class="growth-tooltip" data-session="4" aria-hidden="true">
+          <div class="growth-tooltip__content">
+            <strong>5차시 &mdash; 나의 언어화</strong>
+            <p>거인의 사고를 자신의 맥락과 언어로 재구성합니다</p>
+          </div>
+          <div class="growth-tooltip__arrow"></div>
+        </div>
+        <div class="growth-tooltip" data-session="5" aria-hidden="true">
+          <div class="growth-tooltip__content">
+            <strong>6차시 &mdash; 사고 내면화</strong>
+            <p>학습한 사고 구조를 일상 문제에 적용하고 발표합니다</p>
+          </div>
+          <div class="growth-tooltip__arrow"></div>
+        </div>
+      </div>
+
+      <!-- Deliverables -->
+      <section class="deliverables reveal">
+        <h3 class="deliverables__title">KEY DELIVERABLES</h3>
+        <div class="deliverables__grid">
+          <div class="deliverable-card">
+            <strong>AI 멘토 설계서</strong>
+            <span>사고 구조를 설계하고 증명하는 기록</span>
+          </div>
+          <div class="deliverable-card">
+            <strong>질문 루브릭</strong>
+            <span>학생의 사고폭이 확장되는 객관적 지표</span>
+          </div>
+          <div class="deliverable-card">
+            <strong>성찰 보고서</strong>
+            <span>지능 통제 과정을 학생 자신의 언어로 정리</span>
+          </div>
+          <div class="deliverable-card">
+            <strong>발표 산출물</strong>
+            <span>학급 공유와 평가에 즉시 연결 가능한 결과물</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Teacher Zero-Burden Checklist -->
+      <div class="teacher-checklist reveal">
+        <h3 class="teacher-checklist__title">교사 부담 ZERO</h3>
+        <div class="teacher-checklist__subtitle">선생님은 수업만 하시면 됩니다</div>
+        <ul class="teacher-checklist__list">
+          <li>
+            <svg class="teacher-checklist__icon" width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <circle cx="9" cy="9" r="8" stroke="var(--gold)" stroke-width="1.2" fill="rgba(240,207,85,0.08)"/>
+              <path d="M5.5 9.5l2 2 5-5" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>수업 키트 완비 (PPT + 활동지 + 타이머)</span>
+          </li>
+          <li>
+            <svg class="teacher-checklist__icon" width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <circle cx="9" cy="9" r="8" stroke="var(--gold)" stroke-width="1.2" fill="rgba(240,207,85,0.08)"/>
+              <path d="M5.5 9.5l2 2 5-5" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>교사 연수 포함 (2시간, 온라인 가능)</span>
+          </li>
+          <li>
+            <svg class="teacher-checklist__icon" width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <circle cx="9" cy="9" r="8" stroke="var(--gold)" stroke-width="1.2" fill="rgba(240,207,85,0.08)"/>
+              <path d="M5.5 9.5l2 2 5-5" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>학생용 워크시트 자동 생성</span>
+          </li>
+          <li>
+            <svg class="teacher-checklist__icon" width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <circle cx="9" cy="9" r="8" stroke="var(--gold)" stroke-width="1.2" fill="rgba(240,207,85,0.08)"/>
+              <path d="M5.5 9.5l2 2 5-5" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>AI 멘토 프롬프트 템플릿 제공</span>
+          </li>
+          <li>
+            <svg class="teacher-checklist__icon" width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <circle cx="9" cy="9" r="8" stroke="var(--gold)" stroke-width="1.2" fill="rgba(240,207,85,0.08)"/>
+              <path d="M5.5 9.5l2 2 5-5" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>평가 루브릭 + 생기부 예시문 포함</span>
+          </li>
+        </ul>
+      </div>
+
+      <p class="curriculum__ease reveal">교사가 따로 준비할 것 없이 <strong>바로 수업에 투입</strong> 가능합니다.</p>
+    </div>
+  </section>
+
+  <!-- Divider: Curriculum → FAQ -->
+  <div class="section-divider section-divider--subtle">
+    <svg viewBox="0 0 1440 24" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,12 Q360,24 720,12 Q1080,0 1440,12" fill="none" stroke="rgba(240,207,85,0.15)" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <!-- ========== SECTION 6: FAQ ========== -->
+  <section class="section section--faq" id="faq">
+    <div class="container">
+      <h2 class="section__title--dark reveal">자주 묻는 <span class="faq-title-accent">질문</span></h2>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false" aria-controls="faqAnswer1">
+            <span>AI 안전성과 학생 개인정보는 어떻게 보호되나요?</span>
+            <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8l5 5 5-5"/></svg>
+          </button>
+          <div class="faq-answer" id="faqAnswer1" role="region">
+            <p>수업에 사용되는 AI는 학생 개인정보를 수집하거나 저장하지 않습니다. 모든 대화는 세션 종료 시 초기화되며, 학교 네트워크 정책에 맞게 운영됩니다. 별도의 학생 계정 생성이 필요 없어 개인정보 이슈가 발생하지 않습니다.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false" aria-controls="faqAnswer2">
+            <span>인터넷이 불안정한 교실에서도 수업이 가능한가요?</span>
+            <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8l5 5 5-5"/></svg>
+          </button>
+          <div class="faq-answer" id="faqAnswer2" role="region">
+            <p>기본적으로 인터넷 연결이 필요하지만, 오프라인 대비 워크시트와 활동지를 함께 제공합니다. Wi-Fi가 불안정한 경우에도 교사용 시연 모드로 수업 진행이 가능하며, 사전 다운로드 자료를 활용할 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false" aria-controls="faqAnswer3">
+            <span>학교 예산으로 도입할 수 있나요?</span>
+            <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8l5 5 5-5"/></svg>
+          </button>
+          <div class="faq-answer" id="faqAnswer3" role="region">
+            <p>학교 자율 예산, 혁신교육 예산, 자유학기제 예산 등 다양한 예산 항목으로 도입 가능합니다. 학교 규모와 차시에 따른 맞춤 견적을 제공하며, 시범 수업은 무료로 진행합니다.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false" aria-controls="faqAnswer4">
+            <span>정규 수업 시간에 편성할 수 있나요?</span>
+            <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8l5 5 5-5"/></svg>
+          </button>
+          <div class="faq-answer" id="faqAnswer4" role="region">
+            <p>6차시 구성으로 창의적 체험활동, 자유학기제, 진로 수업, 교과 융합 수업 등에 바로 편성 가능합니다. 국어·사회·과학·도덕 등 다양한 교과와 연계되어 교육과정 성취기준에 맞춰 운영됩니다.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false" aria-controls="faqAnswer5">
+            <span>교사가 AI를 잘 몰라도 수업할 수 있나요?</span>
+            <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8l5 5 5-5"/></svg>
+          </button>
+          <div class="faq-answer" id="faqAnswer5" role="region">
+            <p>물론입니다. 교사용 수업 키트(PPT, 활동지, 타이머, 스크립트)가 완비되어 있고, 2시간 온라인 교사 연수를 제공합니다. AI 전문 지식 없이도 안내에 따라 수업을 진행할 수 있도록 설계되었습니다.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false" aria-controls="faqAnswer6">
+            <span>어떤 학년과 교과에 적합한가요?</span>
+            <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8l5 5 5-5"/></svg>
+          </button>
+          <div class="faq-answer" id="faqAnswer6" role="region">
+            <p>초등 5학년부터 고등학생까지 적용 가능하며, 학년별 난이도가 자동 조절됩니다. 국어, 사회, 과학, 도덕, 진로, 미술, 기술가정 등 거의 모든 교과와 연결되며, 학교의 필요에 따라 거인 라이브러리를 맞춤 구성합니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SECTION 7: TESTIMONIALS (SHELL) ========== -->
+  <section class="section section--testimonials" id="testimonials">
+    <div class="container">
+      <h2 class="section__title--dark reveal">도입 학교 현장의 목소리</h2>
+      <div class="testimonials__grid reveal">
+        <div class="testimonial-card">
+          <div class="testimonial-card__avatar"></div>
+          <div class="testimonial-card__text">
+            <div class="testimonial-card__line" style="width:90%"></div>
+            <div class="testimonial-card__line" style="width:100%"></div>
+            <div class="testimonial-card__line" style="width:60%"></div>
+          </div>
+          <div class="testimonial-card__source">&mdash; &#9675;&#9675; 초등학교 교감</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-card__avatar"></div>
+          <div class="testimonial-card__text">
+            <div class="testimonial-card__line" style="width:85%"></div>
+            <div class="testimonial-card__line" style="width:95%"></div>
+            <div class="testimonial-card__line" style="width:70%"></div>
+          </div>
+          <div class="testimonial-card__source">&mdash; &#9651;&#9651; 중학교 연구부장</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-card__avatar"></div>
+          <div class="testimonial-card__text">
+            <div class="testimonial-card__line" style="width:95%"></div>
+            <div class="testimonial-card__line" style="width:80%"></div>
+            <div class="testimonial-card__line" style="width:55%"></div>
+          </div>
+          <div class="testimonial-card__source">&mdash; &#9633;&#9633; 고등학교 교사</div>
+        </div>
+      </div>
+      <div class="testimonials__coming reveal">
+        <span class="coming-badge">COMING SOON</span>
+        <p>현재 시범 수업이 진행 중입니다.<br>곧 현장의 생생한 후기를 공유하겠습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Divider: Testimonials → CTA -->
+  <div class="section-divider section-divider--subtle">
+    <svg viewBox="0 0 1440 24" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,12 Q360,24 720,12 Q1080,0 1440,12" fill="none" stroke="rgba(240,207,85,0.12)" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <!-- ========== SECTION 8: CTA ========== -->
+  <section class="section section--cta" id="cta">
+    <div class="container cta__container">
+      <h2 class="reveal">우리 학생에게<br><span class="gold">거인의 어깨</span>를 선물하세요</h2>
+      <p class="reveal">6차시만으로 AI 사용자에서 지능의 설계자로 변화합니다</p>
+      <div class="cta__buttons reveal">
+        <a href="#" class="btn btn--primary">시범 수업 신청</a>
+        <a href="#" class="btn btn--secondary">도입 문의</a>
+      </div>
+      <a href="#" class="cta__pdf-link reveal">커리큘럼 PDF 다운로드 &darr;</a>
+    </div>
+  </section>
+
+  <!-- ========== GIANT DETAIL MODAL ========== -->
+  <div class="modal-overlay" id="giantModal" aria-hidden="true" role="dialog" aria-labelledby="modalGiantName">
+    <div class="modal">
+      <button class="modal__close" aria-label="닫기">&times;</button>
+      <div class="modal__header">
+        <h3 class="modal__giant-name" id="modalGiantName"></h3>
+        <p class="modal__lens-name" id="modalLensName"></p>
+      </div>
+      <div class="modal__student-type">
+        <span class="modal__student-label">이런 학생에게 작동합니다</span>
+        <p id="modalStudentType"></p>
+      </div>
+      <div class="modal__transform">
+        <div class="modal__before">
+          <span class="transform-badge transform-badge--before">BEFORE</span>
+          <p class="transform-quote" id="modalBeforeQuote"></p>
+          <p class="transform-desc" id="modalBeforeDesc"></p>
+        </div>
+        <div class="modal__arrow">&#9660;</div>
+        <div class="modal__after">
+          <span class="transform-badge transform-badge--after">AFTER (6H)</span>
+          <p class="transform-quote" id="modalAfterQuote"></p>
+          <p class="transform-desc" id="modalAfterDesc"></p>
+        </div>
+      </div>
+      <div class="modal__chat-section">
+        <div class="modal__chat-label">수업 중 실제 대화 시뮬레이션</div>
+        <div class="modal__chat" id="modalChat"></div>
+      </div>
+      <div class="modal__meta">
+        <div class="modal__meta-group">
+          <span class="modal__meta-label">연결 교과</span>
+          <div class="modal__tags" id="modalSubjects"></div>
+        </div>
+        <div class="modal__meta-group">
+          <span class="modal__meta-label">연결 산출물</span>
+          <div class="modal__tags" id="modalDeliverables"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Side Navigation -->
+  <nav class="side-nav" id="sideNav" aria-label="섹션 내비게이션"></nav>
+
+  <script src="script.js"></script>
+</body>
+</html>
